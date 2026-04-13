@@ -1,0 +1,1 @@
+# SGSSTPoliticas2026
