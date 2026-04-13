@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Políticas SG-SST · Musicala</title>
+  <meta name="description" content="Lectura y aceptación de políticas SG-SST de Musicala" />
+  <style>
+    :root{
+      --bg:#f6f4fb;
+      --surface:#ffffff;
+      --surface-2:#f2edff;
+      --text:#241b3d;
+      --muted:#6c6385;
+      --primary:#6c3cff;
+      --primary-2:#8f67ff;
+      --primary-3:#ede6ff;
+      --success:#138a52;
+      --success-bg:#eaf8f1;
+      --danger:#d64545;
+      --danger-bg:#fdecec;
+      --border:#e6def8;
+      --shadow:0 18px 45px rgba(87, 49, 186, .12);
+      --radius-xl:28px;
+      --radius-lg:20px;
+      --radius-md:14px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(143,103,255,.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(108,60,255,.12), transparent 22%),
+        linear-gradient(180deg, #fbfaff 0%, var(--bg) 100%);
+      min-height:100vh;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button,input{font:inherit}
+
+    .wrap{
+      width:min(calc(100% - 32px), var(--max));
+      margin:0 auto;
+    }
+
+    .skip-link{
+      position:absolute;
+      left:-9999px;
+      top:auto;
+    }
+    .skip-link:focus{
+      left:16px;
+      top:16px;
+      background:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      z-index:1000;
+      box-shadow:var(--shadow);
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(10px);
+      background:rgba(246, 244, 251, .8);
+      border-bottom:1px solid rgba(230, 222, 248, .8);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand-logo{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid var(--border);
+      box-shadow:0 8px 18px rgba(108,60,255,.08);
+      flex-shrink:0;
+    }
+
+    .brand-text{
+      min-width:0;
+    }
+
+    .eyebrow{
+      font-size:.78rem;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--primary);
+      margin:0 0 4px;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:1rem;
+      line-height:1.15;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .progress-pill{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 14px;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:999px;
+      box-shadow:0 8px 18px rgba(108,60,255,.06);
+      flex-shrink:0;
+    }
+
+    .progress-ring{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:conic-gradient(var(--primary) calc(var(--progress, 0) * 1%), #ece6fb 0);
+      position:relative;
+      color:var(--text);
+      font-size:.75rem;
+      font-weight:800;
+    }
+
+    .progress-ring::after{
+      content:"";
+      position:absolute;
+      inset:4px;
+      border-radius:50%;
+      background:#fff;
+      z-index:0;
+    }
+
+    .progress-ring span{
+      position:relative;
+      z-index:1;
+    }
+
+    .hero{
+      padding:34px 0 26px;
+    }
+
+    .hero-card{
+      background:linear-gradient(135deg, rgba(108,60,255,.96), rgba(143,103,255,.95));
+      color:#fff;
+      border-radius:32px;
+      padding:30px;
+      box-shadow:0 20px 45px rgba(92, 59, 173, .22);
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+    }
+
+    .hero-card::before,
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      z-index:-1;
+    }
+
+    .hero-card::before{
+      width:260px;
+      height:260px;
+      right:-80px;
+      top:-60px;
+    }
+
+    .hero-card::after{
+      width:180px;
+      height:180px;
+      left:-40px;
+      bottom:-60px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.3fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .hero h2{
+      margin:0 0 12px;
+      font-size:clamp(1.9rem, 3vw, 3rem);
+      line-height:1.02;
+    }
+
+    .hero p{
+      margin:0;
+      color:rgba(255,255,255,.92);
+      max-width:64ch;
+      font-size:1rem;
+      line-height:1.6;
+    }
+
+    .hero-mini{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+      align-content:start;
+    }
+
+    .mini-card{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:22px;
+      padding:16px;
+      backdrop-filter:blur(8px);
+    }
+
+    .mini-card strong{
+      display:block;
+      font-size:1.3rem;
+      margin-bottom:4px;
+    }
+
+    .mini-card span{
+      color:rgba(255,255,255,.86);
+      font-size:.94rem;
+      line-height:1.4;
+    }
+
+    .section{
+      padding:0 0 26px;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      margin:0 0 18px;
+    }
+
+    .section-head h3{
+      margin:0;
+      font-size:1.55rem;
+    }
+
+    .section-head p{
+      margin:8px 0 0;
+      color:var(--muted);
+      line-height:1.6;
+      max-width:70ch;
+    }
+
+    .search{
+      width:min(360px, 100%);
+      position:relative;
+      flex-shrink:0;
+    }
+
+    .search input{
+      width:100%;
+      height:48px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#fff;
+      padding:0 16px 0 46px;
+      outline:none;
+      color:var(--text);
+      box-shadow:0 8px 18px rgba(108,60,255,.05);
+    }
+
+    .search svg{
+      width:18px;
+      height:18px;
+      position:absolute;
+      left:16px;
+      top:50%;
+      transform:translateY(-50%);
+      color:var(--muted);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .policy-card{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius-xl);
+      padding:22px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .policy-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 24px 50px rgba(87, 49, 186, .16);
+      border-color:#d7caf8;
+    }
+
+    .policy-card.hidden{
+      display:none;
+    }
+
+    .policy-top{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+    }
+
+    .icon{
+      width:52px;
+      height:52px;
+      border-radius:18px;
+      background:var(--primary-3);
+      color:var(--primary);
+      display:grid;
+      place-items:center;
+      flex-shrink:0;
+    }
+
+    .icon svg{width:24px;height:24px}
+
+    .policy-title{
+      margin:0 0 6px;
+      font-size:1.18rem;
+      line-height:1.2;
+    }
+
+    .policy-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      color:var(--muted);
+      font-size:.87rem;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:7px 10px;
+      border-radius:999px;
+      background:var(--surface-2);
+      border:1px solid #e7ddff;
+      color:#5f48a8;
+      font-weight:600;
+    }
+
+    .summary{
+      margin:0;
+      color:var(--muted);
+      line-height:1.65;
+      font-size:.98rem;
+    }
+
+    .highlights{
+      margin:0;
+      padding-left:18px;
+      color:var(--text);
+      display:grid;
+      gap:8px;
+      line-height:1.55;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:auto;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding:12px 16px;
+      border-radius:14px;
+      font-weight:700;
+      transition:transform .15s ease, filter .15s ease, background .15s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .btn:hover{transform:translateY(-1px);filter:brightness(.98)}
+    .btn:active{transform:translateY(0)}
+
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .btn-soft{
+      background:var(--primary-3);
+      color:var(--primary);
+      border:1px solid #e0d3ff;
+    }
+
+    .btn-ghost{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--border);
+    }
+
+    .check-row{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      background:#fcfbff;
+      border:1px dashed #ddd0fb;
+      padding:14px;
+      border-radius:18px;
+    }
+
+    .check-row input{
+      margin-top:3px;
+      width:18px;
+      height:18px;
+      accent-color:var(--primary);
+      flex-shrink:0;
+    }
+
+    .check-row label{
+      display:block;
+      cursor:pointer;
+      line-height:1.5;
+    }
+
+    .check-row strong{
+      display:block;
+      margin-bottom:3px;
+    }
+
+    .ack{
+      padding-bottom:42px;
+    }
+
+    .ack-card{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:32px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:1fr .92fr;
+      gap:20px;
+    }
+
+    .ack-copy h3{
+      margin:0 0 12px;
+      font-size:1.6rem;
+    }
+
+    .ack-copy p{
+      margin:0 0 14px;
+      color:var(--muted);
+      line-height:1.65;
+    }
+
+    .note{
+      border-left:4px solid var(--primary);
+      background:var(--surface-2);
+      border-radius:16px;
+      padding:14px 16px;
+      color:#4e3f7c;
+    }
+
+    .form-box{
+      background:#fcfbff;
+      border:1px solid #ece4ff;
+      border-radius:26px;
+      padding:18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .field{
+      display:grid;
+      gap:8px;
+      margin-bottom:12px;
+    }
+
+    .field label{
+      font-weight:700;
+      font-size:.95rem;
+    }
+
+    .field input{
+      height:48px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#fff;
+      padding:0 14px;
+      outline:none;
+      transition:border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .field input:focus{
+      border-color:var(--primary-2);
+      box-shadow:0 0 0 4px rgba(108,60,255,.12);
+    }
+
+    .consent{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+      margin:8px 0 14px;
+    }
+
+    .consent input{
+      width:18px;
+      height:18px;
+      margin-top:3px;
+      accent-color:var(--primary);
+      flex-shrink:0;
+    }
+
+    .status{
+      display:none;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:600;
+      line-height:1.5;
+      margin-top:12px;
+    }
+
+    .status.show{display:block}
+    .status.ok{background:var(--success-bg); color:var(--success); border:1px solid #cbeedc}
+    .status.err{background:var(--danger-bg); color:var(--danger); border:1px solid #f7d1d1}
+
+    .footer{
+      padding:0 0 42px;
+      color:var(--muted);
+    }
+
+    .footer-card{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.8);
+      backdrop-filter:blur(8px);
+      border-radius:24px;
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .footer small{font-size:.92rem;line-height:1.6}
+
+    .back-top{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--primary);
+      box-shadow:var(--shadow);
+      display:grid;
+      place-items:center;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(10px);
+      transition:.18s ease;
+      z-index:30;
+    }
+
+    .back-top.show{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
+    }
+
+    mark{
+      background:#fff2a8;
+      color:inherit;
+      padding:0 .12em;
+      border-radius:4px;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .ack-card{
+        grid-template-columns:1fr;
+      }
+      .cards{
+        grid-template-columns:1fr;
+      }
+      .section-head{
+        flex-direction:column;
+        align-items:stretch;
+      }
+      .search{width:100%}
+    }
+
+    @media (max-width: 720px){
+      .topbar-inner{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+      .progress-pill{
+        width:100%;
+        justify-content:space-between;
+      }
+      .hero-card{padding:22px}
+      .hero-mini{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 520px){
+      .wrap{width:min(calc(100% - 20px), var(--max))}
+      .policy-card,
+      .ack-card,
+      .hero-card{border-radius:24px}
+      .hero-mini{grid-template-columns:1fr}
+      .mini-card strong{font-size:1.1rem}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="logo.png" alt="Logo de Musicala" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-text">
+          <p class="eyebrow">Musicala · SG-SST</p>
+          <h1>Políticas y lineamientos que debe conocer el equipo de trabajo</h1>
+        </div>
+      </div>
+
+      <div class="progress-pill" aria-live="polite">
+        <div class="progress-ring" id="progressRing" style="--progress:0">
+          <span id="progressPercent">0%</span>
+        </div>
+        <div>
+          <strong id="progressText">0 de 5 políticas marcadas</strong><br />
+          <small style="color:var(--muted)">Lee, abre los documentos y confirma al final.</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <p class="eyebrow" style="color:#efe8ff;margin-bottom:10px">Lectura obligatoria</p>
+              <h2>Conoce las políticas clave de SG-SST de Musicala</h2>
+              <p>
+                Este espacio reúne las políticas que todo el equipo debe conocer para trabajar con claridad, respeto,
+                seguridad, autocuidado y cumplimiento. La idea no es llenarles la vida de PDFs porque a los humanos les fascina complicarse,
+                sino dejar todo claro en un solo lugar y facilitar la confirmación de lectura.
+              </p>
+            </div>
+            <div class="hero-mini">
+              <div class="mini-card">
+                <strong>5</strong>
+                <span>políticas esenciales para consulta y lectura del equipo</span>
+              </div>
+              <div class="mini-card">
+                <strong>2026</strong>
+                <span>documentos actualizados y publicados por Musicala</span>
+              </div>
+              <div class="mini-card">
+                <strong>1 paso final</strong>
+                <span>registrar nombre, documento y aceptación</span>
+              </div>
+              <div class="mini-card">
+                <strong>WhatsApp</strong>
+                <span>comprobante listo para enviar al finalizar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h3>Políticas para revisar</h3>
+            <p>
+              Pueden abrir cada documento original en PDF y, además, leer un resumen rápido para ubicar lo más importante antes de marcarlo como leído.
+            </p>
+          </div>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="searchInput" type="search" placeholder="Buscar política, tema o palabra clave" aria-label="Buscar política" />
+          </div>
+        </div>
+
+        <div class="cards" id="policyGrid">
+          <article class="policy-card" data-search="politica integral seguridad salud trabajo ambiente sst ambiental riesgos peligros decreto 1072 resolucion 0312">
+            <div class="policy-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.2 8.8-7 10-3.8-1.2-7-5-7-10V7l7-4z"></path><path d="m9.5 12 1.8 1.8L15 10"></path></svg>
+              </div>
+              <div>
+                <h4 class="policy-title">Política integral de Seguridad, Salud en el Trabajo y Ambiente</h4>
+                <div class="policy-meta">
+                  <span class="chip">Código HSE-PL-001</span>
+                  <span class="chip">Versión 2</span>
+                  <span class="chip">Actualización 02/01/2026</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="summary">
+              Establece el compromiso general de Musicala con un ambiente laboral seguro, saludable y ambientalmente responsable.
+            </p>
+
+            <ul class="highlights">
+              <li>Promueve identificación de peligros, evaluación de riesgos y control de impactos ambientales.</li>
+              <li>Incluye mejora continua, cumplimiento legal, asignación de recursos y participación del personal.</li>
+              <li>Aplica a trabajadores, contratistas, proveedores, visitantes y demás partes interesadas.</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1rw1pepoclxn14BjzBjgY1aq3GJOlK7j5/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+              <button class="btn btn-soft copy-link" data-link="https://drive.google.com/file/d/1rw1pepoclxn14BjzBjgY1aq3GJOlK7j5/view?usp=drive_link">Copiar enlace</button>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="p1" class="policy-check" />
+              <label for="p1">
+                <strong>Marcar como leída</strong>
+                Confirmo que revisé esta política y conozco su propósito general.
+              </label>
+            </div>
+          </article>
+
+          <article class="policy-card" data-search="alcohol tabaco sustancias psicoactivas spa consumo prevencion pruebas alcoholemia posesion venta ambiente saludable">
+            <div class="policy-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8"></path><path d="M10 3v5l-4 7a4 4 0 0 0 3.5 6h5a4 4 0 0 0 3.5-6l-4-7V3"></path><path d="M9 13h6"></path></svg>
+              </div>
+              <div>
+                <h4 class="policy-title">Política de prevención de consumo de alcohol, tabaco y sustancias psicoactivas</h4>
+                <div class="policy-meta">
+                  <span class="chip">Código HSE-PL-002</span>
+                  <span class="chip">Versión 2</span>
+                  <span class="chip">Actualización 06/01/2026</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="summary">
+              Prohíbe el consumo, posesión, distribución o trabajo bajo efectos de alcohol, tabaco o sustancias psicoactivas en contextos laborales.
+            </p>
+
+            <ul class="highlights">
+              <li>Aplica a empleados, contratistas, subcontratistas y personas que actúen en representación de Musicala.</li>
+              <li>Incluye campañas educativas, promoción de hábitos saludables y reporte oportuno de situaciones de riesgo.</li>
+              <li>Contempla pruebas preventivas, aleatorias o posteriores a incidentes, con confidencialidad y respeto por la dignidad.</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1euBrcJZCWv5ycKjf_QXhlWLi_gLuvQBw/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+              <button class="btn btn-soft copy-link" data-link="https://drive.google.com/file/d/1euBrcJZCWv5ycKjf_QXhlWLi_gLuvQBw/view?usp=drive_link">Copiar enlace</button>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="p2" class="policy-check" />
+              <label for="p2">
+                <strong>Marcar como leída</strong>
+                Confirmo que revisé esta política y entiendo las prohibiciones y responsabilidades.
+              </label>
+            </div>
+          </article>
+
+          <article class="policy-card" data-search="acoso laboral convivencia comite denuncia quejas respeto discriminacion violencia genero manual convivencia">
+            <div class="policy-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 11c1.7 0 3-1.6 3-3.5S17.7 4 16 4s-3 1.6-3 3.5 1.3 3.5 3 3.5Z"></path><path d="M8 12c2.2 0 4-2 4-4.5S10.2 3 8 3 4 5 4 7.5 5.8 12 8 12Z"></path><path d="M8 14c-3.3 0-6 2.2-6 5v2h10"></path><path d="M16 13c-2.8 0-5 1.8-5 4v4h11v-2c0-3.2-2.7-6-6-6Z"></path></svg>
+              </div>
+              <div>
+                <h4 class="policy-title">Política contra el acoso laboral</h4>
+                <div class="policy-meta">
+                  <span class="chip">Código HSE-PL-003</span>
+                  <span class="chip">Versión 2</span>
+                  <span class="chip">Actualización 05/01/2026</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="summary">
+              Define el compromiso institucional frente a la prevención del acoso laboral, la discriminación y las conductas que afectan la convivencia.
+            </p>
+
+            <ul class="highlights">
+              <li>Fortalece el rol del Comité de Convivencia Laboral y los canales confidenciales de reporte.</li>
+              <li>Incluye procedimiento interno de atención, enfoque de género, plan anual de capacitación y apoyo a personas afectadas.</li>
+              <li>Diferencia los casos de acoso sexual y violencias de género para activar una ruta especial distinta al comité.</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1-lwWwbE490gujlFaixjPGaeCwsTUO1wi/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+              <button class="btn btn-soft copy-link" data-link="https://drive.google.com/file/d/1-lwWwbE490gujlFaixjPGaeCwsTUO1wi/view?usp=drive_link">Copiar enlace</button>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="p3" class="policy-check" />
+              <label for="p3">
+                <strong>Marcar como leída</strong>
+                Confirmo que revisé esta política y conozco los canales y el procedimiento general.
+              </label>
+            </div>
+          </article>
+
+          <article class="policy-card" data-search="acoso sexual prevencion proteccion atencion denuncia victima confidencialidad ley 2365 resolucion 3461">
+            <div class="policy-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"></path></svg>
+              </div>
+              <div>
+                <h4 class="policy-title">Política interna para la prevención, protección y atención del acoso sexual</h4>
+                <div class="policy-meta">
+                  <span class="chip">Código HSE-PL-006</span>
+                  <span class="chip">Versión 1</span>
+                  <span class="chip">Emisión 06/01/2026</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="summary">
+              Desarrolla medidas claras para prevenir, proteger y atender situaciones de acoso sexual en el ámbito laboral y en entornos relacionados con el trabajo.
+            </p>
+
+            <ul class="highlights">
+              <li>Prioriza la protección de la víctima, la confidencialidad, la no revictimización y el acceso a información clara.</li>
+              <li>Incluye derechos de la persona afectada y de la persona investigada, así como medidas de protección y acompañamiento.</li>
+              <li>Aplica también en espacios remotos, virtuales, eventos, desplazamientos y alojamientos relacionados con la actividad laboral.</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/16rnc9YNrQCj-O-kxQU0OalxoHFVN4Gw1/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+              <button class="btn btn-soft copy-link" data-link="https://drive.google.com/file/d/16rnc9YNrQCj-O-kxQU0OalxoHFVN4Gw1/view?usp=drive_link">Copiar enlace</button>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="p4" class="policy-check" />
+              <label for="p4">
+                <strong>Marcar como leída</strong>
+                Confirmo que revisé esta política y sé que existen rutas de atención y protección.
+              </label>
+            </div>
+          </article>
+
+          <article class="policy-card" data-search="desconexion laboral tiempo libre descanso vacaciones mensajes horario hiperconectividad riesgo psicosocial ley 2191">
+            <div class="policy-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6l4 2"></path></svg>
+              </div>
+              <div>
+                <h4 class="policy-title">Política de desconexión laboral</h4>
+                <div class="policy-meta">
+                  <span class="chip">Código HSE-PL-005</span>
+                  <span class="chip">Versión 2</span>
+                  <span class="chip">Actualización 08/01/2026</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="summary">
+              Regula el derecho del equipo a no responder requerimientos laborales fuera del horario de trabajo, durante descansos, permisos, vacaciones o licencias.
+            </p>
+
+            <ul class="highlights">
+              <li>Protege el equilibrio vida-trabajo y se articula con la prevención del riesgo psicosocial y la hiperconectividad.</li>
+              <li>Permite quejas confidenciales y define un procedimiento para comunicaciones excepcionales fuera del horario.</li>
+              <li>Aplica a modalidades presenciales, remotas, híbridas, teletrabajo y trabajo en casa.</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1ifEanUZV87z4NQRcy4xzMUsrgk8DyP0u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+              <button class="btn btn-soft copy-link" data-link="https://drive.google.com/file/d/1ifEanUZV87z4NQRcy4xzMUsrgk8DyP0u/view?usp=drive_link">Copiar enlace</button>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="p5" class="policy-check" />
+              <label for="p5">
+                <strong>Marcar como leída</strong>
+                Confirmo que revisé esta política y entiendo el derecho a la desconexión laboral.
+              </label>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ack" id="aceptacion">
+      <div class="wrap">
+        <div class="ack-card">
+          <div class="ack-copy">
+            <p class="eyebrow">Paso final</p>
+            <h3>Confirmación de lectura y conocimiento</h3>
+            <p>
+              Cuando las cinco políticas estén marcadas como leídas, se habilita el registro final.
+              La confirmación se guarda en este dispositivo para facilitar el seguimiento, y además se prepara un mensaje para WhatsApp.
+            </p>
+            <div class="note">
+              <strong>Importante:</strong> esta página facilita la lectura y la constancia básica de revisión. Si después quieren, se le puede agregar almacenamiento real en Google Sheets o Firebase para que no dependa solo del navegador. Porque sí, eventualmente los humanos quieren reportes de todo 📄
+            </div>
+          </div>
+
+          <div class="form-box">
+            <form id="ackForm">
+              <div class="grid">
+                <div class="field">
+                  <label for="fullName">Nombre completo</label>
+                  <input id="fullName" name="fullName" type="text" placeholder="Escribe tu nombre completo" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="docId">Documento</label>
+                  <input id="docId" name="docId" type="text" inputmode="numeric" placeholder="CC / TI / CE" required />
+                </div>
+              </div>
+
+              <div class="consent">
+                <input type="checkbox" id="finalConsent" required />
+                <label for="finalConsent">
+                  Confirmo que revisé las políticas SG-SST de Musicala y que conozco la obligación de cumplir estos lineamientos dentro de mis actividades laborales.
+                </label>
+              </div>
+
+              <div class="actions">
+                <button type="submit" class="btn btn-primary" id="saveBtn" disabled>Guardar confirmación</button>
+                <button type="button" class="btn btn-ghost" id="clearBtn">Limpiar datos</button>
+              </div>
+
+              <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-card">
+        <small>
+          © Musicala · 2026 · Documento interactivo para facilitar la lectura de políticas SG-SST.
+        </small>
+        <a href="#top" class="btn btn-soft" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"></path></svg>
+  </button>
+
+  <script>
+    const STORAGE_KEY = 'musicala_sgsst_acceptance_v1';
+
+    const checks = [...document.querySelectorAll('.policy-check')];
+    const progressRing = document.getElementById('progressRing');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressText = document.getElementById('progressText');
+    const saveBtn = document.getElementById('saveBtn');
+    const statusBox = document.getElementById('statusBox');
+    const ackForm = document.getElementById('ackForm');
+    const fullName = document.getElementById('fullName');
+    const docId = document.getElementById('docId');
+    const finalConsent = document.getElementById('finalConsent');
+    const clearBtn = document.getElementById('clearBtn');
+    const searchInput = document.getElementById('searchInput');
+    const cards = [...document.querySelectorAll('.policy-card')];
+    const backTop = document.getElementById('backTop');
+
+    function normalize(text){
+      return (text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function getReadCount(){
+      return checks.filter(c => c.checked).length;
+    }
+
+    function updateProgress(){
+      const total = checks.length;
+      const read = getReadCount();
+      const percent = Math.round((read / total) * 100);
+      progressRing.style.setProperty('--progress', percent);
+      progressPercent.textContent = `${percent}%`;
+      progressText.textContent = `${read} de ${total} políticas marcadas`;
+      saveBtn.disabled = read !== total;
+    }
+
+    function setStatus(message, type){
+      statusBox.textContent = message;
+      statusBox.className = `status show ${type}`;
+    }
+
+    function clearStatus(){
+      statusBox.textContent = '';
+      statusBox.className = 'status';
+    }
+
+    function saveLocal(data){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadLocal(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function restore(){
+      const saved = loadLocal();
+      if (!saved) return;
+      fullName.value = saved.fullName || '';
+      docId.value = saved.docId || '';
+      finalConsent.checked = Boolean(saved.finalConsent);
+      if (Array.isArray(saved.readPolicies)) {
+        checks.forEach((check, index) => {
+          check.checked = Boolean(saved.readPolicies[index]);
+        });
+      }
+      updateProgress();
+      if (saved.savedAt) {
+        setStatus(`Ya había una confirmación guardada en este dispositivo. Último registro: ${saved.savedAt}.`, 'ok');
+      }
+    }
+
+    function copyToClipboard(text){
+      if (navigator.clipboard?.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      return Promise.resolve();
+    }
+
+    document.querySelectorAll('.copy-link').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const link = btn.dataset.link;
+        try {
+          await copyToClipboard(link);
+          const original = btn.textContent;
+          btn.textContent = 'Enlace copiado';
+          setTimeout(() => btn.textContent = original, 1500);
+        } catch {
+          setStatus('No se pudo copiar el enlace. Ábranlo directamente con el botón del PDF.', 'err');
+        }
+      });
+    });
+
+    checks.forEach(check => {
+      check.addEventListener('change', () => {
+        updateProgress();
+        clearStatus();
+      });
+    });
+
+    [fullName, docId, finalConsent].forEach(el => {
+      el.addEventListener('input', clearStatus);
+      el.addEventListener('change', clearStatus);
+    });
+
+    ackForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const read = getReadCount();
+      if (read !== checks.length) {
+        setStatus('Primero deben marcar las cinco políticas como leídas.', 'err');
+        return;
+      }
+
+      const name = fullName.value.trim();
+      const doc = docId.value.trim();
+      if (!name || !doc) {
+        setStatus('Completa nombre y documento antes de guardar.', 'err');
+        return;
+      }
+
+      if (!finalConsent.checked) {
+        setStatus('Debes marcar la confirmación final para guardar.', 'err');
+        return;
+      }
+
+      const now = new Date();
+      const savedAt = now.toLocaleString('es-CO', {
+        year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit'
+      });
+
+      const payload = {
+        fullName: name,
+        docId: doc,
+        finalConsent: true,
+        readPolicies: checks.map(c => c.checked),
+        savedAt
+      };
+
+      saveLocal(payload);
+      setStatus('Confirmación guardada en este dispositivo. También vamos a dejar listo el mensaje para WhatsApp.', 'ok');
+
+      const msg = encodeURIComponent(
+        `Hola, soy ${name} (Documento: ${doc}). Confirmo que leí y conozco las políticas SG-SST de Musicala: política integral SST y ambiente, alcohol/tabaco/sustancias, acoso laboral, acoso sexual y desconexión laboral. Fecha de confirmación: ${savedAt}.`
+      );
+
+      window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      fullName.value = '';
+      docId.value = '';
+      finalConsent.checked = false;
+      checks.forEach(c => c.checked = false);
+      localStorage.removeItem(STORAGE_KEY);
+      updateProgress();
+      setStatus('Datos locales limpiados. Quedó en cero, como tantos intentos humanos de organización.', 'ok');
+    });
+
+    searchInput.addEventListener('input', () => {
+      const term = normalize(searchInput.value);
+      cards.forEach(card => {
+        const text = normalize(card.dataset.search + ' ' + card.innerText);
+        const match = !term || text.includes(term);
+        card.classList.toggle('hidden', !match);
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('show', window.scrollY > 350);
+    }, { passive:true });
+
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    restore();
+    updateProgress();
+  </script>
+</body>
+</html>
